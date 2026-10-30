@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "reference-feed-asset-identity-mismatch",
+  "verifiedAt": "2026-10-30T05:54:13.015783Z",
+  "chainId": 1,
+  "provider": "https://ethereum-rpc.publicnode.com",
+  "methods": [
+    "eth_chainId",
+    "eth_getTransactionByHash",
+    "eth_getTransactionReceipt"
+  ],
+  "transactionHash": "0x31d59cf7f68a29bb531c3833f7badfa046b810a738c5e69b3efc2ec5b42c1137",
+  "explorerUrl": "https://etherscan.io/tx/0x31d59cf7f68a29bb531c3833f7badfa046b810a738c5e69b3efc2ec5b42c1137",
+  "blockNumber": 26303381,
+  "blockHash": "0xedcf385e26d32806784a393fb6a7599f571bb0fea941aa8b3852f269322caf0c",
+  "blockTimestamp": "2026-10-30T05:08:47Z",
+  "transaction": {
+    "from": "0x80d04079ffc53eb14edbeeb37279d126f45552df",
+    "to": "0x6a9accb47f4f01c808aec4bd10770c14e31fb91a",
+    "nativeValueWei": "0",
+    "status": "0x1"
+  },
+  "log": {
+    "emitter": "0x0923a3c1c705cd1ecda3d5c4e8c91d395d02f4db",
+    "index": 1220,
+    "indexHex": "0x4c4",
+    "topics": [
+      "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "0x0000000000000000000000008d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+      "0x00000000000000000000000077ef143ce632ae5964055a9f8c4c3304362ac3eb"
+    ],
+    "data": "0x0000000000000000000000000000000000000000000004efe1af107c24ba0000",
+    "rawIntegerValue": "23314500000000000000000",
+    "removed": false
+  },
+  "canonicalWETH": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "rejectedSourceRow": {
+    "ts": "2026-10-30T05:08:47.000000Z",
+    "when": "Oct 29, 10:08:47 PM",
+    "wallet": "USDT relay",
+    "wa": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+    "kind": "Sent out",
+    "sym": "ETH",
+    "amt": 23314.5,
+    "to": "0x77ef143ce632ae5964055a9f8c4c3304362ac3eb",
+    "hash": "0x31d59cf7f68a29bb531c3833f7badfa046b810a738c5e69b3efc2ec5b42c1137",
+    "usd": 52345948.545
+  },
+  "sourceFeed": "https://binance-hack-watch.vercel.app/api/data",
+  "sourceDataset": "Captured reference-live.json research snapshot",
+  "decision": "Exclude this source row from the native ETH evidence ledger.",
+  "conclusion": "The row presented as native ETH matches an ERC-20 Transfer log emitted by a noncanonical token contract. This log is not evidence of native ETH or canonical WETH movement.",
+  "limits": [
+    "A zero top-level transaction value alone does not rule out internal ETH transfers.",
+    "This proof establishes the mismatched asset identity of the matched log; it does not establish motive or address ownership.",
+    "The token symbol or decimals of the noncanonical emitting contract have not been used to infer native ETH value."
+  ]
+}

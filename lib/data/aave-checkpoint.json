@@ -1,0 +1,61 @@
+{
+  "mode": "snapshot",
+  "address": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+  "chainId": 1,
+  "asOf": "2026-10-30T05:32:32.854299+00:00",
+  "block": {
+    "number": 26303423,
+    "hash": "0x9e6e6ccfccc20eeca6536dd5eb03cbe55312fcb51845448824fa5e8f19f04d2c",
+    "timestamp": "2026-10-30T05:17:11Z",
+    "finality": "finalized"
+  },
+  "position": {
+    "collateralUSD": 59936323.6037565,
+    "debtUSD": 44288748.23756235,
+    "availableBorrowsUSD": 0.0,
+    "liquidationThresholdPct": 78.0,
+    "ltvPct": 0.0,
+    "healthFactor": "1.055580351021977889"
+  },
+  "blacklist": {
+    "borrower": true,
+    "usdtCustodian": false,
+    "custodianAddress": "0x23878914efe38d27c4d67ab83ed1b93a74d4086a"
+  },
+  "reserves": {
+    "USDT": {
+      "frozen": true,
+      "paused": false,
+      "active": true
+    },
+    "WETH": {
+      "frozen": true,
+      "paused": false,
+      "active": true
+    }
+  },
+  "events": [],
+  "warnings": [],
+  "coverage": {
+    "fromBlock": 26300930,
+    "toBlock": 26300965,
+    "complete": false,
+    "nextFromBlock": null
+  },
+  "provenance": {
+    "provider": "https://ethereum-rpc.publicnode.com",
+    "method": "eth_call at pinned finalized block",
+    "selectors": {
+      "getUserAccountData": "0xbf92857c",
+      "isBlackListed": "0xe47d6060",
+      "getConfiguration": "0xc44b11f7"
+    },
+    "raw": {
+      "account": "0x00000000000000000000000000000000000000000000000000154b2d47c12562000000000000000000000000000000000000000000000000000fbc09c69fe9cb00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e7800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ea62cbc8e8c1121",
+      "borrowerBlacklisted": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "custodianBlacklisted": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "usdtReserve": "0x100000000000000000000003e80cf6c96000b82da88003e8870628d21e780000",
+      "wethReserve": "0x100000000000000000000107d00002932e0000249f0005dc8712290420d00000"
+    }
+  }
+}

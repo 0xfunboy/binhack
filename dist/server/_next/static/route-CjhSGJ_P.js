@@ -1,0 +1,1 @@
+import{t as e}from"./http-BGZZMlz_.js";import{t}from"./persisted-DhbgTJgP.js";var n=`force-dynamic`;function r(n){return e(n,t,0)}export{r as GET,n as dynamic};

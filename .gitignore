@@ -1,0 +1,41 @@
+# Dependencies
+/node_modules/
+/.pnp
+.pnp.*
+
+# Build intermediate caches (dist/ is explicitly preserved for compiled DApp distribution)
+/.next/
+/.vinext/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test output
+/coverage/
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment and keys
+.env*
+!.env.example
+.dev.vars*
+*.pem
+
+# Local runtime & tool state
+/.wrangler/
+/.sites-runtime/
+/.openai/
+
+# Workspace scaffolding and publication archives
+/.agents/
+/.codex/
+/outputs/
+/work/
+
+# OS metadata
+.DS_Store
+Thumbs.db

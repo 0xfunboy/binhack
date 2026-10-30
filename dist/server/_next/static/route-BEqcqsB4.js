@@ -1,0 +1,1 @@
+import{t as e}from"./http-BGZZMlz_.js";import{t}from"./retained-inspectors-CuVIGN7U.js";var n=`force-dynamic`;function r(n){return e(n,()=>t(new URL(n.url).searchParams),0)}export{r as GET,n as dynamic};

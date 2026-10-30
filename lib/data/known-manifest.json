@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "capturedAt": "2026-10-30T07:41:48.686Z",
+  "warning": "KNOWN_BASELINE_NOT_CURRENT",
+  "live": {
+    "fetchedAt": "2026-10-30T07:41:29.827Z",
+    "observedAt": "2026-10-30T07:41:23.000Z",
+    "blockNumber": 26304143,
+    "wallets": 32,
+    "tokens": 65,
+    "events": 1336,
+    "sourceEvents": 1321,
+    "verifiedEvents": 15,
+    "rejectedEvents": 3,
+    "sourceEventCountBeforeQuarantine": 1338,
+    "bitcoinWallets": 30,
+    "bitcoinEvents": 40,
+    "hyperliquidMarkets": 34
+  },
+  "multichain": {
+    "fetchedAt": "2026-10-30T07:41:48.671Z",
+    "wallets": 6,
+    "events": 79,
+    "chains": [
+      "tron",
+      "solana",
+      "xrp"
+    ]
+  },
+  "news": {
+    "fetchedAt": "2026-10-30T07:41:33.622Z",
+    "items": 11,
+    "scope": "incident"
+  },
+  "wallets": {
+    "recordedInspectors": 2
+  },
+  "files": {
+    "known-live.json": {
+      "bytes": 349605,
+      "gzipBytes": 110008,
+      "sha256": "b3199d1b7c2cf4951933a5f308ea887ff747837478ea16d823cb1f1baadc43f5"
+    },
+    "known-multichain.json": {
+      "bytes": 82328,
+      "gzipBytes": 10260,
+      "sha256": "dfac91548de037a21f656bebbbaeda07b0707c5be6cefa6bc92d24bdb429af4e"
+    },
+    "known-news.json": {
+      "bytes": 6673,
+      "gzipBytes": 1918,
+      "sha256": "bb523bd6d8083de09e8e4b5e700b472980017845a938d771419930b0a2d6f752"
+    },
+    "known-wallets.json": {
+      "bytes": 156016,
+      "gzipBytes": 19801,
+      "sha256": "49e857f438507d7e9696587367c5b3e51fb5517fd8337877a78b65835b3df087"
+    }
+  }
+}

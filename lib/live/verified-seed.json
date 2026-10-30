@@ -1,0 +1,157 @@
+[
+  {
+    "id": "0x9e776556cf486ec516e12eeaf38fbd4ddd820f3f7e19cb999f9465a14c0c4673:native:root",
+    "chain": "ethereum",
+    "txHash": "0x9e776556cf486ec516e12eeaf38fbd4ddd820f3f7e19cb999f9465a14c0c4673",
+    "blockNumber": 26300959,
+    "blockHash": null,
+    "timestamp": "2026-10-29T21:02:35Z",
+    "logIndex": null,
+    "from": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+    "to": "0x77edef23fbd05921c26fe29fcc3a65e14d2ac3eb",
+    "wallet": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+    "asset": "ETH",
+    "tokenAddress": null,
+    "decimals": 18,
+    "amount": "23314.5",
+    "rawAmount": "23314500000000000000000",
+    "usd": null,
+    "classification": "transfer",
+    "sourceClassification": null,
+    "verification": "verified",
+    "evidence": [
+      "archived-explorer-transaction-proof"
+    ],
+    "source": "https://etherscan.io/tx/0x9e776556cf486ec516e12eeaf38fbd4ddd820f3f7e19cb999f9465a14c0c4673",
+    "explorerUrl": "https://etherscan.io/tx/0x9e776556cf486ec516e12eeaf38fbd4ddd820f3f7e19cb999f9465a14c0c4673",
+    "confirmations": null,
+    "warnings": [
+      "HISTORICAL_CASE_EVIDENCE_NOT_CURRENT_SNAPSHOT",
+      "MIXED_FUNDS_NOT_UNIQUE_BORROWED_AMOUNT"
+    ]
+  },
+  {
+    "id": "0x1171d7baec803ba6b62efb979e49e9dc6183235060af54570a7630e54737ceea:native:root",
+    "chain": "ethereum",
+    "txHash": "0x1171d7baec803ba6b62efb979e49e9dc6183235060af54570a7630e54737ceea",
+    "blockNumber": 26300984,
+    "blockHash": null,
+    "timestamp": "2026-10-29T21:07:35Z",
+    "logIndex": null,
+    "from": "0x77edef23fbd05921c26fe29fcc3a65e14d2ac3eb",
+    "to": "0x7aa4d3029e4c6a8e916300014ad95b6d6c03bfd1",
+    "wallet": "0x77edef23fbd05921c26fe29fcc3a65e14d2ac3eb",
+    "asset": "ETH",
+    "tokenAddress": null,
+    "decimals": 18,
+    "amount": "41397.81",
+    "rawAmount": "41397810000000000000000",
+    "usd": null,
+    "classification": "transfer",
+    "sourceClassification": null,
+    "verification": "verified",
+    "evidence": [
+      "archived-explorer-transaction-proof"
+    ],
+    "source": "https://etherscan.io/tx/0x1171d7baec803ba6b62efb979e49e9dc6183235060af54570a7630e54737ceea",
+    "explorerUrl": "https://etherscan.io/tx/0x1171d7baec803ba6b62efb979e49e9dc6183235060af54570a7630e54737ceea",
+    "confirmations": null,
+    "warnings": [
+      "HISTORICAL_CASE_EVIDENCE_NOT_CURRENT_SNAPSHOT",
+      "MIXED_FUNDS_NOT_UNIQUE_BORROWED_AMOUNT"
+    ]
+  },
+  {
+    "id": "0x6d7e5cde8cc83e22052eec4dd2aa4239f8f97af0630a7bc34a2f9d8ffd991996:native:root",
+    "chain": "ethereum",
+    "txHash": "0x6d7e5cde8cc83e22052eec4dd2aa4239f8f97af0630a7bc34a2f9d8ffd991996",
+    "blockNumber": 26301006,
+    "blockHash": null,
+    "timestamp": "2026-10-29T21:11:59Z",
+    "logIndex": null,
+    "from": "0x7aa4d3029e4c6a8e916300014ad95b6d6c03bfd1",
+    "to": "0xccbef95633adb5cd2b5038db5a38d77e726ca263",
+    "wallet": "0x7aa4d3029e4c6a8e916300014ad95b6d6c03bfd1",
+    "asset": "ETH",
+    "tokenAddress": null,
+    "decimals": 18,
+    "amount": "57891.85",
+    "rawAmount": "57891850000000000000000",
+    "usd": null,
+    "classification": "transfer",
+    "sourceClassification": null,
+    "verification": "verified",
+    "evidence": [
+      "archived-explorer-transaction-proof"
+    ],
+    "source": "https://etherscan.io/tx/0x6d7e5cde8cc83e22052eec4dd2aa4239f8f97af0630a7bc34a2f9d8ffd991996",
+    "explorerUrl": "https://etherscan.io/tx/0x6d7e5cde8cc83e22052eec4dd2aa4239f8f97af0630a7bc34a2f9d8ffd991996",
+    "confirmations": null,
+    "warnings": [
+      "HISTORICAL_CASE_EVIDENCE_NOT_CURRENT_SNAPSHOT",
+      "MIXED_FUNDS_NOT_UNIQUE_BORROWED_AMOUNT"
+    ]
+  },
+  {
+    "id": "0x3ccb1b3b05611a5c588e32deffbbb553650a97def0e9d129540cfd9fe68e2c5a:native:root",
+    "chain": "ethereum",
+    "txHash": "0x3ccb1b3b05611a5c588e32deffbbb553650a97def0e9d129540cfd9fe68e2c5a",
+    "blockNumber": 26301030,
+    "blockHash": null,
+    "timestamp": "2026-10-29T21:16:47Z",
+    "logIndex": null,
+    "from": "0xccbef95633adb5cd2b5038db5a38d77e726ca263",
+    "to": "0xb171ca86f82070282138352ff7111b494060c8c3",
+    "wallet": "0xccbef95633adb5cd2b5038db5a38d77e726ca263",
+    "asset": "ETH",
+    "tokenAddress": null,
+    "decimals": 18,
+    "amount": "57891.8",
+    "rawAmount": "57891800000000000000000",
+    "usd": null,
+    "classification": "transfer",
+    "sourceClassification": null,
+    "verification": "verified",
+    "evidence": [
+      "archived-explorer-transaction-proof"
+    ],
+    "source": "https://etherscan.io/tx/0x3ccb1b3b05611a5c588e32deffbbb553650a97def0e9d129540cfd9fe68e2c5a",
+    "explorerUrl": "https://etherscan.io/tx/0x3ccb1b3b05611a5c588e32deffbbb553650a97def0e9d129540cfd9fe68e2c5a",
+    "confirmations": null,
+    "warnings": [
+      "HISTORICAL_CASE_EVIDENCE_NOT_CURRENT_SNAPSHOT",
+      "MIXED_FUNDS_NOT_UNIQUE_BORROWED_AMOUNT"
+    ]
+  },
+  {
+    "id": "0x2552fea8c4e4e9e9251ef4ec82ea8cfc214feda8c21e77f4ce07779b1d561fb1:native:root",
+    "chain": "ethereum",
+    "txHash": "0x2552fea8c4e4e9e9251ef4ec82ea8cfc214feda8c21e77f4ce07779b1d561fb1",
+    "blockNumber": 26301126,
+    "blockHash": null,
+    "timestamp": "2026-10-29T21:35:59Z",
+    "logIndex": null,
+    "from": "0xb171ca86f82070282138352ff7111b494060c8c3",
+    "to": "0x897c80d1a9729e94460e2bd93178bd5215158df3",
+    "wallet": "0xb171ca86f82070282138352ff7111b494060c8c3",
+    "asset": "ETH",
+    "tokenAddress": null,
+    "decimals": 18,
+    "amount": "57891.771307358431789637",
+    "rawAmount": "57891771307358431789637",
+    "usd": null,
+    "classification": "transfer",
+    "sourceClassification": null,
+    "verification": "verified",
+    "evidence": [
+      "archived-explorer-transaction-proof"
+    ],
+    "source": "https://etherscan.io/tx/0x2552fea8c4e4e9e9251ef4ec82ea8cfc214feda8c21e77f4ce07779b1d561fb1",
+    "explorerUrl": "https://etherscan.io/tx/0x2552fea8c4e4e9e9251ef4ec82ea8cfc214feda8c21e77f4ce07779b1d561fb1",
+    "confirmations": null,
+    "warnings": [
+      "HISTORICAL_CASE_EVIDENCE_NOT_CURRENT_SNAPSHOT",
+      "MIXED_FUNDS_NOT_UNIQUE_BORROWED_AMOUNT"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1793342605526,
+      "tag": "0000_fast_spencer_smythe",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1793344144797,
+      "tag": "0001_live_state_revision",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1793348319117,
+      "tag": "0002_good_wrecking_crew",
+      "breakpoints": true
+    }
+  ]
+}

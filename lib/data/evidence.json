@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "title": "Binance security incident / Aave route evidence",
+  "incidentDate": "2026-10-29",
+  "researchedAt": "2026-10-30T05:28:08Z",
+  "timezone": "UTC",
+  "summary": "Aave was used to borrow against USDT, but the viral claim that billions of frozen collateral were left on Aave is not supported by the verified position.",
+  "sources": [
+    {
+      "id": "binance-update",
+      "publisher": "Binance",
+      "kind": "official_statement",
+      "title": "Security Incident Update",
+      "url": "https://www.binance.com/en/support/announcement/detail/c5a8729a97ac486d963784d96c5642d7",
+      "date": "2026-10-30",
+      "summary": "Binance estimates $6.3 billion impacted and about $3 billion frozen; it says it will cover losses. Its preliminary explanation involves a compromised DevOps laptop and service container; it reports no evidence of leaked wallet keys."
+    },
+    {
+      "id": "binance-initial-freezes",
+      "publisher": "Binance official Chinese account",
+      "kind": "official_statement",
+      "title": "Initial stablecoin freeze update",
+      "url": "https://www.binance.com/en/square/post/382647329160178",
+      "date": "2026-10-29",
+      "summary": "Binance reported approximately 1.567 billion USDT and 823 million USDC frozen. This is an early snapshot, not a final total."
+    },
+    {
+      "id": "aave-response",
+      "publisher": "LlamaRisk / Aave Governance",
+      "kind": "primary_risk_provider",
+      "title": "Binance Hot Wallet Exploit: Aave’s Response",
+      "url": "https://governance.aave.com/t/binance-hot-wallet-exploit-aaves-response/25954",
+      "asOf": "2026-10-30T01:00:00Z",
+      "summary": "The risk provider identifies 60 million USDT supplied and 19,762 WETH borrowed on Ethereum Core. It reports $59.9 million collateral versus $43.8 million debt, normal liquidation eligibility, and no supplier risk at its update. Aave froze new supply and borrowing while repayments, withdrawals and liquidations continued."
+    },
+    {
+      "id": "trm-analysis",
+      "publisher": "TRM Labs",
+      "kind": "primary_analysis",
+      "title": "North Korea Steals USD 6.36 Billion From Binance in the Largest Hack in History",
+      "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history",
+      "asOf": "2026-10-30T00:30:00Z",
+      "summary": "TRM estimates $6.36 billion across ten chains and attributes the incident to TraderTraitor with high confidence. This is TRM’s attribution and valuation, not identity proof supplied by transfers alone."
+    },
+    {
+      "id": "etherscan-borrower",
+      "publisher": "Etherscan",
+      "kind": "block_explorer",
+      "title": "Binance Hot Wallet Exploiter 3",
+      "url": "https://etherscan.io/address/0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+      "retrievedAt": "2026-10-30T05:28:08Z",
+      "summary": "Public explorer label for the Aave borrower. A label is an attribution by the explorer, distinct from the transaction record."
+    },
+    {
+      "id": "blockscout-borrower",
+      "publisher": "Ethereum Blockscout",
+      "kind": "onchain_indexer",
+      "title": "Borrower normal transactions",
+      "url": "https://eth.blockscout.com/api?module=account&action=txlist&address=0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a&startblock=0&endblock=99999999&sort=asc",
+      "retrievedAt": "2026-10-30T05:28:08Z",
+      "summary": "Raw successful transactions, values, hashes, block numbers and UTC timestamps."
+    },
+    {
+      "id": "aave-tokenization",
+      "publisher": "Aave",
+      "kind": "official_documentation",
+      "title": "Aave V3 Tokenization",
+      "url": "https://www.aave.com/docs/aave-v3/smart-contracts/tokenization",
+      "summary": "Underlying assets are handled by the aToken contracts. Borrowing, withdrawals and liquidations use the protocol’s custody contracts; blacklisting a borrower is not automatically blacklisting those contracts."
+    },
+    {
+      "id": "aave-liquidations",
+      "publisher": "Aave",
+      "kind": "official_documentation",
+      "title": "Health Factor & Liquidations",
+      "url": "https://aave.com/help/borrowing/liquidations",
+      "summary": "Health factor is collateral value multiplied by weighted liquidation threshold, divided by debt value. A position is liquidatable below one. Liquidators repay debt and receive collateral plus a bonus."
+    },
+    {
+      "id": "reference-tracker",
+      "publisher": "Jeff Kirdeikis tracker",
+      "kind": "secondary_tracker",
+      "title": "Suspected Binance hot wallet exploiter: live sell tracker",
+      "url": "https://binance-hack-watch.vercel.app",
+      "retrievedAt": "2026-10-30T05:28:08Z",
+      "summary": "User-supplied design/function reference. API snapshot supplies discovery leads and partial token holdings; it is not the sole authority for Aave event or custody claims."
+    }
+  ],
+  "metrics": [
+    {
+      "id": "total-impact",
+      "value": 6300000000,
+      "unit": "USD",
+      "status": "official_estimate",
+      "sourceId": "binance-update",
+      "asOf": "2026-10-30"
+    },
+    {
+      "id": "total-frozen",
+      "value": 3000000000,
+      "unit": "USD",
+      "status": "official_estimate",
+      "sourceId": "binance-update",
+      "asOf": "2026-10-30",
+      "note": "Do not add this to earlier issuer figures; scopes overlap."
+    },
+    {
+      "id": "usdt-initial-freeze",
+      "value": 1567000000,
+      "unit": "USDT",
+      "status": "official_reported_snapshot",
+      "sourceId": "binance-initial-freezes"
+    },
+    {
+      "id": "usdc-initial-freeze",
+      "value": 823000000,
+      "unit": "USDC",
+      "status": "official_reported_snapshot",
+      "sourceId": "binance-initial-freezes"
+    },
+    {
+      "id": "aave-supplied",
+      "value": 60000000,
+      "unit": "USDT",
+      "status": "observed_onchain",
+      "hashes": [
+        "0x420e74015336a44f3056c00bf5a1313889a7f6ed30a053ad59832d4a4a1f14eb",
+        "0x65bd82f19985a569ef87b3926dd5f2247ba7bd06640141060f1b2d9ddedec3f6"
+      ]
+    },
+    {
+      "id": "aave-borrowed",
+      "value": 19762.41297122378,
+      "raw": "19762412971223783227507",
+      "decimals": 18,
+      "unit": "WETH",
+      "status": "observed_onchain",
+      "hashes": [
+        "0x01b3406c2bcf1b9206c38dce48a9a98f9fb988438cc971f374ea5ed982e2d870",
+        "0xa85ad4807b33ad63ba2b2ffbac63d913285eefe44d7e56495a4856e6374d9d5f"
+      ]
+    },
+    {
+      "id": "reported-collateral-value",
+      "value": 59900000,
+      "unit": "USD",
+      "status": "risk_provider_snapshot",
+      "sourceId": "aave-response",
+      "asOf": "2026-10-30T01:00:00Z"
+    },
+    {
+      "id": "reported-debt-value",
+      "value": 43800000,
+      "unit": "USD",
+      "status": "risk_provider_snapshot",
+      "sourceId": "aave-response",
+      "asOf": "2026-10-30T01:00:00Z"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "USDT and USDC worth billions were frozen.",
+      "verdict": "supported_with_timestamp",
+      "detail": "Initial Binance figures were 1.567B USDT and 823M USDC. Later aggregate frozen estimates have a different scope and time.",
+      "sourceIds": [
+        "binance-initial-freezes",
+        "binance-update"
+      ]
+    },
+    {
+      "claim": "The attacker supplied USDT on Aave and borrowed ETH.",
+      "verdict": "verified_onchain",
+      "detail": "Two supply transactions total 60M USDT. Two Borrow events total 19,762.412971223783227507 WETH, delivered as ETH by the gateway.",
+      "sourceIds": [
+        "aave-response",
+        "blockscout-borrower"
+      ]
+    },
+    {
+      "claim": "Aave is holding billions of frozen collateral from this incident.",
+      "verdict": "unsupported",
+      "detail": "The verified position is 60M USDT, not the issuer-wide freeze total. Borrower blacklisting and reserve freezing do not establish that the underlying collateral custody address is blacklisted.",
+      "sourceIds": [
+        "aave-response",
+        "aave-tokenization"
+      ]
+    },
+    {
+      "claim": "No repayment means Aave automatically absorbs the loss.",
+      "verdict": "misleading",
+      "detail": "A secured loan can be liquidated. Non-repayment alone does not prove bad debt. The risk-provider update reported collateral above debt and normal liquidation.",
+      "sourceIds": [
+        "aave-response",
+        "aave-liquidations"
+      ]
+    },
+    {
+      "claim": "Tether can freeze the borrowed native ETH.",
+      "verdict": "incorrect_at_token_layer",
+      "detail": "USDT issuer controls do not operate on native Ethereum ETH. This does not make the funds untraceable or immune from recovery at custodial endpoints.",
+      "sourceIds": [
+        "aave-tokenization"
+      ]
+    },
+    {
+      "claim": "All ETH in the destination wallet came from Aave.",
+      "verdict": "incorrect",
+      "detail": "The borrower already held swap proceeds, intermediate balances grew, and the final route wallet received additional token-sale proceeds. Following a path is not a proof of exclusive origin.",
+      "sourceIds": [
+        "blockscout-borrower"
+      ]
+    }
+  ],
+  "addresses": [
+    {
+      "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+      "chain": "ethereum",
+      "role": "Binance 14 source wallet",
+      "confidence": "public_explorer_label"
+    },
+    {
+      "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+      "chain": "ethereum",
+      "role": "Main collector",
+      "confidence": "primary_risk_provider_and_explorer"
+    },
+    {
+      "address": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+      "chain": "ethereum",
+      "role": "Aave borrower",
+      "confidence": "primary_risk_provider_and_borrow_events"
+    },
+    {
+      "address": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "chain": "ethereum",
+      "role": "Aave V3 Ethereum Core Pool",
+      "confidence": "contract_event"
+    },
+    {
+      "address": "0xd01607c3c5ecaba394d8be377a08590149325722",
+      "chain": "ethereum",
+      "role": "Aave WETH gateway",
+      "confidence": "decoded_borrow_event"
+    },
+    {
+      "address": "0x77edef23fbd05921c26fe29fcc3a65e14d2ac3eb",
+      "chain": "ethereum",
+      "role": "Post-borrow route 1",
+      "confidence": "observed_transfer_path"
+    },
+    {
+      "address": "0x7aa4d3029e4c6a8e916300014ad95b6d6c03bfd1",
+      "chain": "ethereum",
+      "role": "Post-borrow route 2",
+      "confidence": "observed_transfer_path"
+    },
+    {
+      "address": "0xccbef95633adb5cd2b5038db5a38d77e726ca263",
+      "chain": "ethereum",
+      "role": "Post-borrow route 3",
+      "confidence": "observed_transfer_path"
+    },
+    {
+      "address": "0xb171ca86f82070282138352ff7111b494060c8c3",
+      "chain": "ethereum",
+      "role": "Post-borrow route 4",
+      "confidence": "observed_transfer_path"
+    },
+    {
+      "address": "0x897c80d1a9729e94460e2bd93178bd5215158df3",
+      "chain": "ethereum",
+      "role": "Post-borrow route 5",
+      "confidence": "observed_transfer_path"
+    },
+    {
+      "address": "0x8532fa14acaf483729c449b8458aeddb900543d4",
+      "chain": "ethereum",
+      "role": "ETH consolidation wallet",
+      "confidence": "reference_tracker"
+    },
+    {
+      "address": "0xc887af690e0301cd4edbbce8f8d31b4ec65b286a",
+      "chain": "ethereum",
+      "role": "ETH consolidation wallet",
+      "confidence": "reference_tracker"
+    },
+    {
+      "address": "bc1q0mtc2f5agpkvlq6hhahmfr3hlr55kyfjhl2mnm",
+      "chain": "bitcoin",
+      "role": "Reported BTC receiver",
+      "confidence": "reference_tracker_not_independently_traced_here"
+    }
+  ],
+  "aave": {
+    "borrower": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+    "pool": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "gateway": "0xd01607c3c5ecaba394d8be377a08590149325722",
+    "supplyTotalUSDT": 60000000,
+    "borrowTotalWei": "19762412971223783227507",
+    "firstBorrowBlock": 26300942,
+    "lastBorrowBlock": 26300951,
+    "supplies": [
+      {
+        "id": "supply-1",
+        "kind": "supply",
+        "timestamp": "2026-10-29T20:57:59Z",
+        "block": 26300936,
+        "hash": "0x420e74015336a44f3056c00bf5a1313889a7f6ed30a053ad59832d4a4a1f14eb",
+        "from": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+        "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "asset": "USDT",
+        "amountRaw": "10000000000000",
+        "decimals": 6,
+        "amount": 10000000.0,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x420e74015336a44f3056c00bf5a1313889a7f6ed30a053ad59832d4a4a1f14eb"
+      },
+      {
+        "id": "supply-2",
+        "kind": "supply",
+        "timestamp": "2026-10-29T21:00:11Z",
+        "block": 26300947,
+        "hash": "0x65bd82f19985a569ef87b3926dd5f2247ba7bd06640141060f1b2d9ddedec3f6",
+        "from": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+        "to": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "asset": "USDT",
+        "amountRaw": "50000000000000",
+        "decimals": 6,
+        "amount": 50000000.0,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x65bd82f19985a569ef87b3926dd5f2247ba7bd06640141060f1b2d9ddedec3f6"
+      }
+    ],
+    "borrows": [
+      {
+        "id": "borrow-1",
+        "kind": "borrow",
+        "timestamp": "2026-10-29T20:59:11Z",
+        "block": 26300942,
+        "hash": "0x01b3406c2bcf1b9206c38dce48a9a98f9fb988438cc971f374ea5ed982e2d870",
+        "from": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "gateway": "0xd01607c3c5ecaba394d8be377a08590149325722",
+        "to": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+        "asset": "WETH",
+        "receivedAsset": "ETH",
+        "amountRaw": "3271426165557510562375",
+        "decimals": 18,
+        "amount": 3271.4261655575106,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x01b3406c2bcf1b9206c38dce48a9a98f9fb988438cc971f374ea5ed982e2d870",
+        "event": {
+          "topic0": "0xb3d084820fb1a9decffb176436bd02558d15fac9b0ddfed8c465bc7359d7dce0",
+          "reserve": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "onBehalfOf": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+          "user": "0xd01607c3c5ecaba394d8be377a08590149325722",
+          "interestRateMode": 2
+        },
+        "note": "Aave Borrow event creates WETH debt; the gateway unwraps and delivers native ETH in the same transaction."
+      },
+      {
+        "id": "borrow-2",
+        "kind": "borrow",
+        "timestamp": "2026-10-29T21:00:59Z",
+        "block": 26300951,
+        "hash": "0xa85ad4807b33ad63ba2b2ffbac63d913285eefe44d7e56495a4856e6374d9d5f",
+        "from": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+        "gateway": "0xd01607c3c5ecaba394d8be377a08590149325722",
+        "to": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+        "asset": "WETH",
+        "receivedAsset": "ETH",
+        "amountRaw": "16490986805666272665132",
+        "decimals": 18,
+        "amount": 16490.98680566627,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0xa85ad4807b33ad63ba2b2ffbac63d913285eefe44d7e56495a4856e6374d9d5f",
+        "event": {
+          "topic0": "0xb3d084820fb1a9decffb176436bd02558d15fac9b0ddfed8c465bc7359d7dce0",
+          "reserve": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "onBehalfOf": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+          "user": "0xd01607c3c5ecaba394d8be377a08590149325722",
+          "interestRateMode": 2
+        },
+        "note": "Aave Borrow event creates WETH debt; the gateway unwraps and delivers native ETH in the same transaction."
+      }
+    ],
+    "forwardRoute": [
+      {
+        "kind": "forward",
+        "timestamp": "2026-10-29T21:02:35Z",
+        "block": 26300959,
+        "hash": "0x9e776556cf486ec516e12eeaf38fbd4ddd820f3f7e19cb999f9465a14c0c4673",
+        "from": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+        "to": "0x77edef23fbd05921c26fe29fcc3a65e14d2ac3eb",
+        "asset": "ETH",
+        "amountRaw": "23314500000000000000000",
+        "decimals": 18,
+        "amount": 23314.5,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x9e776556cf486ec516e12eeaf38fbd4ddd820f3f7e19cb999f9465a14c0c4673",
+        "attribution": "Mixed ETH balance; this transfer is larger than the Aave-origin amount. It does not mean all value was borrowed."
+      },
+      {
+        "kind": "forward",
+        "timestamp": "2026-10-29T21:07:35Z",
+        "block": 26300984,
+        "hash": "0x1171d7baec803ba6b62efb979e49e9dc6183235060af54570a7630e54737ceea",
+        "from": "0x77edef23fbd05921c26fe29fcc3a65e14d2ac3eb",
+        "to": "0x7aa4d3029e4c6a8e916300014ad95b6d6c03bfd1",
+        "asset": "ETH",
+        "amountRaw": "41397810000000000000000",
+        "decimals": 18,
+        "amount": 41397.810000000005,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x1171d7baec803ba6b62efb979e49e9dc6183235060af54570a7630e54737ceea",
+        "attribution": "Mixed ETH balance; this transfer is larger than the Aave-origin amount. It does not mean all value was borrowed."
+      },
+      {
+        "kind": "forward",
+        "timestamp": "2026-10-29T21:11:59Z",
+        "block": 26301006,
+        "hash": "0x6d7e5cde8cc83e22052eec4dd2aa4239f8f97af0630a7bc34a2f9d8ffd991996",
+        "from": "0x7aa4d3029e4c6a8e916300014ad95b6d6c03bfd1",
+        "to": "0xccbef95633adb5cd2b5038db5a38d77e726ca263",
+        "asset": "ETH",
+        "amountRaw": "57891850000000000000000",
+        "decimals": 18,
+        "amount": 57891.850000000006,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x6d7e5cde8cc83e22052eec4dd2aa4239f8f97af0630a7bc34a2f9d8ffd991996",
+        "attribution": "Mixed ETH balance; this transfer is larger than the Aave-origin amount. It does not mean all value was borrowed."
+      },
+      {
+        "kind": "forward",
+        "timestamp": "2026-10-29T21:16:47Z",
+        "block": 26301030,
+        "hash": "0x3ccb1b3b05611a5c588e32deffbbb553650a97def0e9d129540cfd9fe68e2c5a",
+        "from": "0xccbef95633adb5cd2b5038db5a38d77e726ca263",
+        "to": "0xb171ca86f82070282138352ff7111b494060c8c3",
+        "asset": "ETH",
+        "amountRaw": "57891800000000000000000",
+        "decimals": 18,
+        "amount": 57891.8,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x3ccb1b3b05611a5c588e32deffbbb553650a97def0e9d129540cfd9fe68e2c5a",
+        "attribution": "Mixed ETH balance; this transfer is larger than the Aave-origin amount. It does not mean all value was borrowed."
+      },
+      {
+        "kind": "forward",
+        "timestamp": "2026-10-29T21:35:59Z",
+        "block": 26301126,
+        "hash": "0x2552fea8c4e4e9e9251ef4ec82ea8cfc214feda8c21e77f4ce07779b1d561fb1",
+        "from": "0xb171ca86f82070282138352ff7111b494060c8c3",
+        "to": "0x897c80d1a9729e94460e2bd93178bd5215158df3",
+        "asset": "ETH",
+        "amountRaw": "57891771307358431789637",
+        "decimals": 18,
+        "amount": 57891.77130735843,
+        "status": "observed_onchain",
+        "evidenceUrl": "https://etherscan.io/tx/0x2552fea8c4e4e9e9251ef4ec82ea8cfc214feda8c21e77f4ce07779b1d561fb1",
+        "attribution": "Mixed ETH balance; this transfer is larger than the Aave-origin amount. It does not mean all value was borrowed."
+      }
+    ],
+    "otherInflows": [
+      {
+        "timestamp": "2026-10-29T20:53:59Z",
+        "hash": "0x121cd104644b775c8a8c990c5871f79872cf7ebc5f03b93d3a8562f2c48262b2",
+        "from": "0x0ddf0480016e6bcb2c1f5d190d221fba1320697e",
+        "to": "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+        "amountRaw": "3552000000000000000000",
+        "amount": 3552.0,
+        "asset": "ETH",
+        "evidenceUrl": "https://etherscan.io/tx/0x121cd104644b775c8a8c990c5871f79872cf7ebc5f03b93d3a8562f2c48262b2"
+      },
+      {
+        "timestamp": "2026-10-29T22:51:35Z",
+        "hash": "0x1ef5fae0b671cb2727238df3b51a376d4bb944352a0fad1402b930166e09699c",
+        "from": "0x42cdf00c85005630cc8605731b9364f712077810",
+        "to": "0x897c80d1a9729e94460e2bd93178bd5215158df3",
+        "amountRaw": "17584000000000000000000",
+        "amount": 17584.0,
+        "asset": "ETH",
+        "evidenceUrl": "https://etherscan.io/tx/0x1ef5fae0b671cb2727238df3b51a376d4bb944352a0fad1402b930166e09699c"
+      },
+      {
+        "timestamp": "2026-10-29T23:24:47Z",
+        "hash": "0x654cb44f9b09321cc86fab010323473b33da2e5a8f6d362ba0d751ee8c158dd2",
+        "from": "0x42cdf00c85005630cc8605731b9364f712077810",
+        "to": "0x897c80d1a9729e94460e2bd93178bd5215158df3",
+        "amountRaw": "2939480000000000000000",
+        "amount": 2939.4800000000005,
+        "asset": "ETH",
+        "evidenceUrl": "https://etherscan.io/tx/0x654cb44f9b09321cc86fab010323473b33da2e5a8f6d362ba0d751ee8c158dd2"
+      }
+    ],
+    "routeAddresses": [
+      "0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a",
+      "0x77edef23fbd05921c26fe29fcc3a65e14d2ac3eb",
+      "0x7aa4d3029e4c6a8e916300014ad95b6d6c03bfd1",
+      "0xccbef95633adb5cd2b5038db5a38d77e726ca263",
+      "0xb171ca86f82070282138352ff7111b494060c8c3",
+      "0x897c80d1a9729e94460e2bd93178bd5215158df3"
+    ],
+    "custodyBlacklistState": "Must be read independently at a known block; do not infer from borrower blacklist.",
+    "borrowerReceiptToken": "aEthUSDT",
+    "latestPositionState": "Do not label historical report values live."
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-10-29T20:24:23Z",
+      "title": "Ethereum main sweep",
+      "detail": "Aave risk provider links the initial large sweep from Binance 14.",
+      "hash": "0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
+      "sourceId": "aave-response",
+      "status": "primary_source_link"
+    },
+    {
+      "timestamp": "2026-10-29T20:57:59Z",
+      "title": "Supply 10,000,000 USDT",
+      "hash": "0x420e74015336a44f3056c00bf5a1313889a7f6ed30a053ad59832d4a4a1f14eb",
+      "status": "observed_onchain"
+    },
+    {
+      "timestamp": "2026-10-29T20:59:11Z",
+      "title": "Borrow 3,271.426166 WETH",
+      "hash": "0x01b3406c2bcf1b9206c38dce48a9a98f9fb988438cc971f374ea5ed982e2d870",
+      "status": "observed_onchain"
+    },
+    {
+      "timestamp": "2026-10-29T21:00:11Z",
+      "title": "Supply 50,000,000 USDT",
+      "hash": "0x65bd82f19985a569ef87b3926dd5f2247ba7bd06640141060f1b2d9ddedec3f6",
+      "status": "observed_onchain"
+    },
+    {
+      "timestamp": "2026-10-29T21:00:59Z",
+      "title": "Borrow 16,490.986806 WETH",
+      "hash": "0xa85ad4807b33ad63ba2b2ffbac63d913285eefe44d7e56495a4856e6374d9d5f",
+      "status": "observed_onchain"
+    },
+    {
+      "timestamp": "2026-10-29T21:02:35Z",
+      "title": "Mixed ETH leaves the borrower",
+      "hash": "0x9e776556cf486ec516e12eeaf38fbd4ddd820f3f7e19cb999f9465a14c0c4673",
+      "status": "observed_onchain"
+    },
+    {
+      "timestamp": "2026-10-29T21:42:00Z",
+      "title": "Aave begins reserve freezes",
+      "detail": "Approximate minute from risk-provider response. This is a reserve freeze, not a USDT issuer blacklist.",
+      "hash": "0x2d144463f6083fd01388e11b1c2d746fa4115b79967ac9cb19a355461e357c0a",
+      "sourceId": "aave-response",
+      "status": "primary_source_report"
+    },
+    {
+      "timestamp": "2026-10-30T01:00:00Z",
+      "title": "Aave risk-provider update",
+      "detail": "The position remained overcollateralized and eligible for standard liquidation.",
+      "sourceId": "aave-response",
+      "status": "historical_report"
+    }
+  ],
+  "methodology": [
+    "Separate observed transfers, official estimates, protocol-provider assessments and attribution hypotheses.",
+    "Use UTC and preserve the exact block, transaction hash, asset and integer amount for every on-chain event.",
+    "Aave WETH debt is not the same object as the native ETH paid out by the gateway; connect them using the same transaction hash.",
+    "Forwarded balances mix borrowed ETH with other funds. Show total transfer values and the finite originating amount separately; do not double-count intermediate hops.",
+    "A sender-to-recipient transfer proves a movement, not that both addresses have the same owner.",
+    "Onchain prices and current holdings are distinct from valuations at the time of the exploit.",
+    "A token issuer blacklist, Aave reserve freeze and full market pause are three different states.",
+    "Reference tracker API responses are partial; absence from them is not proof of zero balance or no activity.",
+    "Explorer results may be incomplete, delayed or changed by reorganization. Live labels require a successful fresh poll and explicit coverage.",
+    "Deposits to exchanges or bridges do not prove sales or a resolved cross-chain destination; require protocol-specific evidence.",
+    "No wallet connection, approval, signature or transfer is necessary for this investigation."
+  ],
+  "limits": [
+    "Onward route is Ethereum mainnet only.",
+    "No independently verified exact global final theft total.",
+    "Actor identity is a third-party attribution, not derivable from transaction links.",
+    "No claim that all final-wallet ETH originated in Aave.",
+    "Current custody blacklisting and health factor require live contract reads.",
+    "No historical event can promise future liquidation or repayment behavior."
+  ],
+  "rawReferenceSnapshot": {
+    "file": "reference-live.json",
+    "partialFlag": 30,
+    "upstreamUpdatedText": "10:25:15 PM",
+    "capturedAt": "2026-10-30T05:28:08Z",
+    "note": "Upstream supplies a time-of-day string without date/timezone; do not turn it into a fabricated UTC timestamp."
+  }
+}
