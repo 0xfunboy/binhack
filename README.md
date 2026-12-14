@@ -21,17 +21,17 @@
 <h1 align="center">BINHACK · Onchain Analysis Live Desk</h1>
 
 <p align="center">
-  <b>Follow the money. Verify the story. Zero floating-point illusions.</b><br>
-  <i>An independent, high-assurance multi-chain forensic terminal and live exploit-tracking station.</i>
+  <b>Follow the money. Check the evidence.</b><br>
+  <i>A multichain dashboard for tracing fund flows and comparing live updates with recorded evidence.</i>
 </p>
 
 <p align="center">
   <a href="#executive-overview"><strong>Executive Overview</strong></a> ·
   <a href="#core-capabilities">Capabilities</a> ·
   <a href="#system-architecture">Architecture</a> ·
-  <a href="#data-integrity--evidence">Integrity & Math</a> ·
+  <a href="#data-integrity--math">Integrity & Math</a> ·
   <a href="#quickstart">Quickstart</a> ·
-  <a href="#zero-downtime-engine">Reliability Engine</a> ·
+  <a href="#runtime-and-recovery">Runtime and recovery</a> ·
   <a href="#license">License</a>
 </p>
 
@@ -39,13 +39,14 @@
 
 ## Executive Overview
 
-**BINHACK (Funboy Onchain Analysis)** is a forensic-grade, multi-chain intelligence terminal engineered for real-time investigation of exploits, fund flows, flash-loan routing, and cross-chain asset movement.
+**BINHACK** combines a dated case snapshot with live updates on token transfers, flash loans and cross-chain fund flows. You can inspect the original figures even when a provider is offline.
 
-Built upon a strict **"don't trust, verify"** philosophy:
+The [integrity tests](tests/integrity.mjs) compare the bundled copies of the case, check for duplicates and verify amounts in the smallest token units. Those checks establish consistency within the snapshot. Use a current chain source to verify the latest state.
+
 - **Integer-Exact Precision:** All ERC-20 balances, token logs, and Bitcoin UTXOs are decoded into native integers without floating-point conversion artifacts.
 - **Multi-Chain Real-Time Observability:** Concurrently monitors **Ethereum Mainnet, Bitcoin (Esplora UTXO trace), Solana, TronGrid, and Hyperliquid**.
 - **Real-Time SSE Streaming:** Live push via Server-Sent Events (`/api/stream`) backed by bounded execution contexts and automated client-side reconnect.
-- **Fail-Safe Multi-Tier Continuity:** Data never vanishes during provider outages. Evidence cascades across:
+- **Data freshness.** A cached value can predate an outage. The dashboard combines four sources.
   1. Lossless bundled baseline capture (synchronous instant render).
   2. Browser local indexed checkpoint cache.
   3. Cloudflare D1 compare-and-swap (CAS) revision-protected storage.
@@ -80,7 +81,7 @@ flowchart TD
 
     subgraph Presentation["Edge & Client Interface"]
         API["Worker API & SSE Stream<br/>(/api/live & /api/stream)"]
-        SUPER["Runner Supervisor & Watchdog<br/>(Auto-Recycle & Telegram Alert)"]
+        SUPER["Host Supervisor & Watchdog<br/>(Auto-Recycle & Telegram Alert)"]
         UI["React 19 / Vinext Cyber-Terminal<br/>(EN · ES · IT · 中文)"]
     end
 
@@ -124,8 +125,7 @@ flowchart TD
 
 > [!IMPORTANT]
 > **Why Integer Precision Matters in On-Chain Forensics**  
-> Most commercial dashboards convert 18-decimal token values using JavaScript `Number` (IEEE-754 double precision floating point). This leads to rounding errors, phantom dust balances, and false liquidation amounts.  
-> **BINHACK decodes all token inputs using strict integer representation (`BigInt`) and exact fixed-point string manipulation.**
+> An 18-decimal token amount can exceed the exact integer range of JavaScript’s `Number` type. BINHACK keeps raw amounts as `BigInt` and inserts the decimal point when formatting them for display. This preserves even a one-unit difference in the original amount.
 
 - **Quarantine of Fake Tokens:** Counterfeit tokens attempting to spoof ticker symbols (e.g., fake WETH or spoofed USDT) are quarantined by validating against canonical contract bytecode and verified contract deployments.
 - **Trace Demixing:** Native internal calls filter out `DELEGATECALL` contexts, reverted child operations, and self-transfers to prevent inflated volume calculations.
@@ -133,20 +133,11 @@ flowchart TD
 
 ---
 
-## Zero-Downtime Reliability Engine
+## Runtime and recovery
 
-To meet enterprise 24/7 uptime requirements in high-throughput streaming environments, BINHACK deploys a multi-tier resilience architecture:
+The [runner](scripts/binhack-runner.sh) starts a local Wrangler worker on port 8787 with persistent state. Its paths and process cleanup are specific to the original host. For a fresh checkout, use the [Quickstart](#quickstart) commands.
 
-1. **Active Runner Supervisor ([`binhack-runner.sh`](scripts/binhack-runner.sh)):**
-   Wraps the underlying Node.js / `workerd` runtime with `NODE_OPTIONS="--max-old-space-size=4096"` and actively probes local HTTP availability every 5 seconds. If child worker processes terminate or port 8787 freezes, the runner exits with code 1, triggering an instant systemd restart in under 2 seconds.
-2. **Proactive Memory De-accumulation (`RuntimeMaxSec=6h`):**
-   Server-Sent Events and high-frequency live state computation can gradually grow V8 heap over multi-day periods. Systemd gracefully recycles the worker unit every 6 hours during low activity in < 1.8s, resetting V8 heap to 0 MB.
-3. **Decoupled Cloudflare Ingress:**
-   The Cloudflare Tunnel (`binhack-cloudflared.service`) is bound via `Wants=` rather than `Requires=`. Edge TLS tunnels remain connected to Cloudflare POPs during origin worker micro-reloads.
-4. **Autonomous External Watchdog ([`binhack-watchdog.sh`](scripts/binhack-watchdog.sh)):**
-   An independent systemd timer tests endpoint responsiveness every 30 seconds. On unexpected failure, it issues an immediate unit restart and dispatches an alert payload to Telegram administrator channels via the local Bot API.
-
----
+The original deployment also used systemd restarts, a six-hour worker lifetime, a separate Cloudflare tunnel and an external watchdog with Telegram alerts. Those host services are outside this checkout. During a restart, the interface may show cached evidence until the event stream reconnects.
 
 ## Quickstart
 
